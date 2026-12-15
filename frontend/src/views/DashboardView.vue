@@ -1,30 +1,91 @@
 <template>
   <div v-loading="loading" class="space-y-6">
-    <!-- Top Greeting & Quick Actions -->
-    <div class="flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <h1 class="text-2xl font-bold tracking-tight">
-          {{ overview?.greeting || '欢迎回来' }}，{{ auth.user?.nickname || overview?.user.nickname || '' }}
-        </h1>
-        <p class="mt-1 text-sm text-[var(--lifeos-text-muted)]">
-          {{ formattedToday }} · 今日任务完成率 {{ overview?.todayTasks.completionRate ?? 0 }}%
-        </p>
+    <!-- Top Dynamic Hero Poster Banner -->
+    <section
+      class="relative overflow-hidden rounded-2xl border border-slate-200/70 shadow-sm dark:border-slate-700/60"
+    >
+      <!-- Atmospheric vector banner background -->
+      <img
+        :src="activeBanner.src"
+        :alt="activeBanner.label"
+        class="pointer-events-none absolute inset-0 h-full w-full scale-[1.01] select-none object-cover transition-all duration-500"
+      />
+      <!-- Directional readability overlay -->
+      <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950/65 via-slate-950/32 to-slate-950/15 dark:from-slate-950/78 dark:via-slate-950/48 dark:to-slate-950/28"
+      />
+      <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent"
+      />
+
+      <!-- Content overlay -->
+      <div class="relative z-10 flex min-h-[184px] flex-col justify-between gap-5 px-6 py-6 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-2xl">
+          <div class="mb-3 flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              title="点击切换预览早 / 午 / 晚海报氛围"
+              class="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-xs font-medium text-white backdrop-blur-md transition hover:bg-white/25"
+              @click="cycleBannerTheme"
+            >
+              <component :is="activeBanner.icon" class="h-3.5 w-3.5" />
+              <span>{{ activeBanner.label }}</span>
+            </button>
+            <span class="text-xs font-medium tracking-wide text-white/75">
+              LifeOS · 让时间有方向，让成长看得见
+            </span>
+          </div>
+
+          <h1 class="text-2xl font-bold tracking-tight text-white drop-shadow-sm sm:text-[28px] sm:leading-snug">
+            {{ overview?.greeting || '欢迎回来' }}，{{ auth.user?.nickname || overview?.user.nickname || '' }}
+          </h1>
+
+          <div class="mt-2.5 flex flex-wrap items-center gap-3 text-sm text-white/90">
+            <span class="font-medium tracking-wide drop-shadow-sm">
+              {{ formattedToday }} · 今日任务完成率
+              <strong class="tabular-nums font-semibold text-white">{{ overview?.todayTasks.completionRate ?? 0 }}%</strong>
+            </span>
+            <span class="hidden h-1.5 w-24 overflow-hidden rounded-full bg-white/25 sm:inline-block">
+              <span
+                class="block h-full rounded-full bg-emerald-300 transition-all duration-500"
+                :style="{ width: `${overview?.todayTasks.completionRate ?? 0}%` }"
+              />
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            class="inline-flex h-9 items-center rounded-xl bg-white px-4 text-sm font-semibold text-slate-900 shadow-sm transition hover:bg-blue-50 active:scale-[0.98]"
+            @click="quickTaskDialog = true"
+          >
+            <Plus class="mr-1.5 h-4 w-4 text-blue-600" />快速添加任务
+          </button>
+          <button
+            type="button"
+            class="inline-flex h-9 items-center rounded-xl border border-white/25 bg-white/15 px-3.5 text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/25 active:scale-[0.98]"
+            @click="router.push('/planner/focus')"
+          >
+            <Timer class="mr-1.5 h-4 w-4 text-violet-200" />开始专注
+          </button>
+          <button
+            type="button"
+            class="inline-flex h-9 items-center rounded-xl border border-white/25 bg-white/15 px-3.5 text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/25 active:scale-[0.98]"
+            @click="router.push('/journal')"
+          >
+            <BookOpen class="mr-1.5 h-4 w-4 text-rose-200" />记录日记
+          </button>
+          <button
+            type="button"
+            class="inline-flex h-9 items-center rounded-xl border border-white/25 bg-white/15 px-3.5 text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/25 active:scale-[0.98]"
+            @click="router.push('/habits')"
+          >
+            <Flame class="mr-1.5 h-4 w-4 text-amber-200" />习惯打卡
+          </button>
+        </div>
       </div>
-      <div class="flex flex-wrap items-center gap-2.5">
-        <el-button type="primary" @click="quickTaskDialog = true">
-          <Plus class="mr-1.5 h-4 w-4" />快速添加任务
-        </el-button>
-        <el-button @click="router.push('/planner/focus')">
-          <Timer class="mr-1.5 h-4 w-4 text-violet-500" />开始专注
-        </el-button>
-        <el-button @click="router.push('/journal')">
-          <BookOpen class="mr-1.5 h-4 w-4 text-rose-500" />记录日记
-        </el-button>
-        <el-button @click="router.push('/habits')">
-          <Flame class="mr-1.5 h-4 w-4 text-amber-500" />习惯打卡
-        </el-button>
-      </div>
-    </div>
+    </section>
 
     <!-- 4 KPI Cards -->
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -310,13 +371,44 @@ import {
   CheckSquare,
   ClipboardCheck,
   Flame,
+  MoonStar,
   Plus,
+  Sun,
+  Sunrise,
   Target,
   Timer
 } from 'lucide-vue-next'
 import { dashboardApi, habitApi, taskApi } from '@/api'
 import { useAuthStore } from '@/stores/auth'
 import type { DashboardOverview, HabitView, TaskItem } from '@/types/api'
+import bannerMorning from '@/assets/banners/banner-morning.svg'
+import bannerDay from '@/assets/banners/banner-day.svg'
+import bannerNight from '@/assets/banners/banner-night.svg'
+
+type BannerKey = 'morning' | 'day' | 'night'
+
+const BANNER_THEMES: Record<BannerKey, { src: string; label: string; icon: typeof Sun }> = {
+  morning: { src: bannerMorning, label: '晨曦微光', icon: Sunrise },
+  day: { src: bannerDay, label: '晴空午后', icon: Sun },
+  night: { src: bannerNight, label: '静谧星空', icon: MoonStar }
+}
+
+function detectNaturalBanner(): BannerKey {
+  const hour = dayjs().hour()
+  if (hour >= 6 && hour < 12) return 'morning'
+  if (hour >= 12 && hour < 18) return 'day'
+  return 'night'
+}
+
+const manualBanner = ref<BannerKey | null>(null)
+const activeBannerKey = computed<BannerKey>(() => manualBanner.value ?? detectNaturalBanner())
+const activeBanner = computed(() => BANNER_THEMES[activeBannerKey.value])
+
+function cycleBannerTheme() {
+  const order: BannerKey[] = ['morning', 'day', 'night']
+  const idx = order.indexOf(activeBannerKey.value)
+  manualBanner.value = order[(idx + 1) % order.length]
+}
 
 const router = useRouter()
 const auth = useAuthStore()

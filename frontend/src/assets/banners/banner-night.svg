@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 440" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="n-sky" x1="0%" y1="0%" x2="100%" y2="95%">
+      <stop offset="0%" stop-color="#0A1024"/>
+      <stop offset="35%" stop-color="#111C3D"/>
+      <stop offset="72%" stop-color="#182C56"/>
+      <stop offset="100%" stop-color="#194263"/>
+    </linearGradient>
+    <radialGradient id="n-moon-glow" cx="81%" cy="25%" r="32%">
+      <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.52"/>
+      <stop offset="32%" stop-color="#38BDF8" stop-opacity="0.18"/>
+      <stop offset="70%" stop-color="#10B981" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="n-aurora-1" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#10B981" stop-opacity="0.34"/>
+      <stop offset="68%" stop-color="#38BDF8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="n-aurora-2" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="48%" stop-color="#34D399" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="n-mt1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1C2E5A" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#214E6E" stop-opacity="0.76"/>
+    </linearGradient>
+    <linearGradient id="n-mt2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#142246"/>
+      <stop offset="100%" stop-color="#1B3C5C"/>
+    </linearGradient>
+    <linearGradient id="n-mt3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E1834"/>
+      <stop offset="100%" stop-color="#142C47"/>
+    </linearGradient>
+    <linearGradient id="n-mt4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080F24"/>
+      <stop offset="100%" stop-color="#0E1E36"/>
+    </linearGradient>
+    <linearGradient id="n-mist" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#67E8F9" stop-opacity="0.16"/>
+      <stop offset="88%" stop-color="#A7F3D0" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#A7F3D0" stop-opacity="0.04"/>
+    </linearGradient>
+    <mask id="n-crescent-mask">
+      <rect width="1600" height="440" fill="black"/>
+      <circle cx="1295" cy="108" r="28" fill="white"/>
+      <circle cx="1309" cy="98" r="24" fill="black"/>
+    </mask>
+    <filter id="n-blur-xl" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+    <filter id="n-blur-md" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <!-- Midnight sky -->
+  <rect width="1600" height="440" fill="url(#n-sky)"/>
+  <rect width="1600" height="440" fill="url(#n-moon-glow)"/>
+
+  <!-- Aurora ribbons -->
+  <path d="M520 265 C 740 165, 920 215, 1140 132 C 1290 75, 1440 112, 1610 68 L1610 155 C 1430 185, 1280 155, 1120 208 C 910 278, 720 235, 520 315 Z" fill="url(#n-aurora-1)" filter="url(#n-blur-xl)"/>
+  <path d="M760 225 C 960 152, 1160 182, 1420 118 L1420 164 C 1175 218, 975 196, 760 258 Z" fill="url(#n-aurora-2)" filter="url(#n-blur-md)"/>
+
+  <!-- Starfield -->
+  <g fill="#F8FAFC">
+    <circle cx="140" cy="64" r="1.1" opacity="0.45"/>
+    <circle cx="285" cy="98" r="1.4" opacity="0.5"/>
+    <circle cx="430" cy="52" r="1.2" opacity="0.55"/>
+    <circle cx="560" cy="112" r="1.0" opacity="0.45"/>
+    <circle cx="665" cy="68" r="1.6" opacity="0.7"/>
+    <circle cx="745" cy="128" r="1.1" opacity="0.55"/>
+    <circle cx="820" cy="48" r="1.5" opacity="0.8"/>
+    <circle cx="890" cy="96" r="1.2" opacity="0.65"/>
+    <circle cx="945" cy="60" r="1.8" opacity="0.85"/>
+    <circle cx="1015" cy="118" r="1.2" opacity="0.7"/>
+    <circle cx="1065" cy="42" r="1.4" opacity="0.75"/>
+    <circle cx="1125" cy="86" r="1.9" opacity="0.9"/>
+    <circle cx="1185" cy="56" r="1.2" opacity="0.7"/>
+    <circle cx="1215" cy="134" r="1.1" opacity="0.6"/>
+    <circle cx="1368" cy="64" r="1.6" opacity="0.85"/>
+    <circle cx="1420" cy="112" r="1.3" opacity="0.75"/>
+    <circle cx="1475" cy="48" r="1.7" opacity="0.9"/>
+    <circle cx="1535" cy="92" r="1.2" opacity="0.7"/>
+    <circle cx="1565" cy="148" r="1.1" opacity="0.6"/>
+    <circle cx="980" cy="168" r="1.0" opacity="0.55"/>
+    <circle cx="1105" cy="162" r="1.3" opacity="0.65"/>
+    <circle cx="1385" cy="164" r="1.2" opacity="0.65"/>
+    <circle cx="710" cy="182" r="1.0" opacity="0.45"/>
+    <circle cx="520" cy="172" r="1.1" opacity="0.4"/>
+  </g>
+
+  <!-- Subtle 4-point star sparkles -->
+  <g fill="#E0F2FE" opacity="0.9">
+    <path d="M945 50 L947 58 L955 60 L947 62 L945 70 L943 62 L935 60 L943 58 Z"/>
+    <path d="M1125 78 L1126.6 84.4 L1133 86 L1126.6 87.6 L1125 94 L1123.4 87.6 L1117 86 L1123.4 84.4 Z"/>
+    <path d="M1475 40 L1476.5 46.5 L1483 48 L1476.5 49.5 L1475 56 L1473.5 49.5 L1467 48 L1473.5 46.5 Z"/>
+  </g>
+
+  <!-- Crescent moon -->
+  <circle cx="1295" cy="108" r="46" fill="#BAE6FD" opacity="0.22" filter="url(#n-blur-md)"/>
+  <circle cx="1295" cy="108" r="28" fill="#F8FAFC" mask="url(#n-crescent-mask)"/>
+
+  <!-- Mountain Layer 1 -->
+  <path d="M0 326 C 200 296, 385 276, 570 294 C 755 312, 910 232, 1085 216 C 1220 204, 1320 248, 1445 202 C 1515 178, 1565 196, 1600 212 L1600 440 L0 440 Z" fill="url(#n-mt1)"/>
+
+  <!-- Night mist 1 -->
+  <ellipse cx="1150" cy="292" rx="480" ry="36" fill="url(#n-mist)" filter="url(#n-blur-xl)"/>
+
+  <!-- Mountain Layer 2 -->
+  <path d="M0 354 C 190 332, 395 312, 605 326 C 790 338, 930 264, 1115 256 C 1260 250, 1365 292, 1498 246 C 1548 228, 1578 238, 1600 248 L1600 440 L0 440 Z" fill="url(#n-mt2)"/>
+
+  <!-- Night mist 2 -->
+  <ellipse cx="990" cy="348" rx="510" ry="30" fill="url(#n-mist)" filter="url(#n-blur-xl)"/>
+
+  <!-- Mountain Layer 3 -->
+  <path d="M0 380 C 230 358, 455 352, 680 342 C 885 332, 1015 294, 1205 304 C 1345 312, 1455 280, 1600 298 L1600 440 L0 440 Z" fill="url(#n-mt3)"/>
+
+  <!-- Mountain Layer 4 -->
+  <path d="M0 408 C 250 388, 510 398, 780 374 C 1010 354, 1200 356, 1405 334 C 1495 324, 1560 334, 1600 344 L1600 440 L0 440 Z" fill="url(#n-mt4)"/>
+</svg>

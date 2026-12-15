@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 440" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="m-sky" x1="0%" y1="0%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#1E2B58"/>
+      <stop offset="32%" stop-color="#354A82"/>
+      <stop offset="65%" stop-color="#B06D82"/>
+      <stop offset="86%" stop-color="#EA9F7C"/>
+      <stop offset="100%" stop-color="#FCE0B4"/>
+    </linearGradient>
+    <radialGradient id="m-sun-glow" cx="79%" cy="40%" r="38%">
+      <stop offset="0%" stop-color="#FFF7DF" stop-opacity="0.95"/>
+      <stop offset="22%" stop-color="#FFD49E" stop-opacity="0.62"/>
+      <stop offset="55%" stop-color="#F59B7E" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#F59B7E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="m-sun-core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="70%" stop-color="#FFE6B8"/>
+      <stop offset="100%" stop-color="#FFCA8B" stop-opacity="0.9"/>
+    </radialGradient>
+    <linearGradient id="m-mt1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5D598A" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#9A7293" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#DF9E8E" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="m-mt2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3C4274" stop-opacity="0.78"/>
+      <stop offset="55%" stop-color="#685686" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#B87A88" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="m-mt3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#28315C"/>
+      <stop offset="58%" stop-color="#433F70"/>
+      <stop offset="100%" stop-color="#7B577B"/>
+    </linearGradient>
+    <linearGradient id="m-mt4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#192142"/>
+      <stop offset="60%" stop-color="#282B54"/>
+      <stop offset="100%" stop-color="#483B63"/>
+    </linearGradient>
+    <linearGradient id="m-mist" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFE6C9" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#FFEAD4" stop-opacity="0.22"/>
+      <stop offset="80%" stop-color="#FFF2DF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FFF2DF" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="m-arc" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFE4B8" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#FFE4B8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FFF8E8" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="m-blur-lg" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <filter id="m-blur-sm" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <!-- Sky base -->
+  <rect width="1600" height="440" fill="url(#m-sky)"/>
+  <rect width="1600" height="440" fill="url(#m-sun-glow)"/>
+
+  <!-- Soft sunrise ribbons -->
+  <path d="M-40 310 C 320 210, 760 120, 1280 170 C 1430 185, 1540 160, 1640 130" fill="none" stroke="url(#m-arc)" stroke-width="2.5"/>
+  <path d="M120 380 C 480 280, 880 190, 1340 210 C 1480 216, 1560 198, 1640 178" fill="none" stroke="url(#m-arc)" stroke-width="1.5"/>
+
+  <!-- Soft morning clouds -->
+  <g filter="url(#m-blur-sm)" opacity="0.45">
+    <ellipse cx="980" cy="112" rx="130" ry="18" fill="#FFE6CB"/>
+    <ellipse cx="1050" cy="105" rx="85" ry="14" fill="#FFF3E0"/>
+    <ellipse cx="1450" cy="128" rx="120" ry="15" fill="#FFDFC2"/>
+  </g>
+
+  <!-- Rising sun -->
+  <circle cx="1265" cy="175" r="76" fill="#FFE1B0" opacity="0.28" filter="url(#m-blur-lg)"/>
+  <circle cx="1265" cy="175" r="40" fill="url(#m-sun-core)"/>
+
+  <!-- Distant birds silhouette -->
+  <g fill="none" stroke="#4A3F6E" stroke-width="2" stroke-linecap="round" opacity="0.58">
+    <path d="M1085 132 Q1093 124 1101 131 Q1109 124 1117 132"/>
+    <path d="M1132 115 Q1138 109 1144 114 Q1150 109 1156 115"/>
+    <path d="M1162 142 Q1167 137 1172 141 Q1177 137 1182 142"/>
+    <path d="M1048 150 Q1053 145 1058 149 Q1063 145 1068 150"/>
+  </g>
+
+  <!-- Mountain Layer 1 (farthest) -->
+  <path d="M0 325 C 190 295, 340 270, 520 288 C 710 306, 860 225, 1045 215 C 1180 208, 1280 245, 1410 205 C 1495 178, 1555 198, 1600 212 L1600 440 L0 440 Z" fill="url(#m-mt1)"/>
+
+  <!-- Valley mist 1 -->
+  <ellipse cx="1120" cy="285" rx="460" ry="38" fill="url(#m-mist)" filter="url(#m-blur-lg)"/>
+
+  <!-- Mountain Layer 2 -->
+  <path d="M0 355 C 175 335, 370 308, 565 322 C 745 335, 895 268, 1085 256 C 1225 247, 1345 292, 1480 248 C 1540 228, 1575 236, 1600 245 L1600 440 L0 440 Z" fill="url(#m-mt2)"/>
+
+  <!-- Valley mist 2 -->
+  <ellipse cx="960" cy="340" rx="520" ry="34" fill="url(#m-mist)" filter="url(#m-blur-lg)"/>
+
+  <!-- Mountain Layer 3 -->
+  <path d="M0 378 C 210 356, 420 352, 650 342 C 855 333, 985 295, 1175 304 C 1320 311, 1435 282, 1600 298 L1600 440 L0 440 Z" fill="url(#m-mt3)"/>
+
+  <!-- Mountain Layer 4 (foreground ridge) -->
+  <path d="M0 408 C 240 388, 490 398, 760 375 C 990 356, 1180 358, 1385 336 C 1485 325, 1555 334, 1600 344 L1600 440 L0 440 Z" fill="url(#m-mt4)"/>
+</svg>
