@@ -1,0 +1,9 @@
+# 可选：如需改用外部 MySQL 8 数据库，请将本文件重命名为 application-override.yml 并填写实际连接信息
+# 不启用本文件时，LifeOS 默认使用内置 H2 数据库，数据自动保存在同级 data/ 目录中（免安装 MySQL）
+#
+# spring:
+#   datasource:
+#     url: jdbc:mysql://127.0.0.1:3306/lifeos?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+#     username: root
+#     password: your_password
+#     driver-class-name: com.mysql.cj.jdbc.Driver

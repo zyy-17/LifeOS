@@ -2,7 +2,8 @@
 
 <p align="center">
   <b>基于 Spring Boot 3 + Vue 3 + TypeScript + MySQL 8 的全栈个人效率与生活管理平台</b><br/>
-  让时间有方向，让成长看得见 · 目标驱动 · 任务规划 · 番茄专注 · 习惯打卡 · 日记复盘 · 数据洞察
+  让时间有方向，让成长看得见 · 目标驱动 · 任务规划 · 番茄专注 · 习惯打卡 · 日记复盘 · 数据洞察<br/><br/>
+  <a href="https://github.com/zyy-17/LifeOS/releases/latest"><b>📦 下载 Windows 绿色便携版 (Releases)</b></a>
 </p>
 
 ---
@@ -17,6 +18,7 @@
 - [数据库设计](#-数据库设计)
 - [前端设计](#-前端设计)
 - [后端 API 接口](#-后端-api-接口)
+- [桌面版下载与打包](#-桌面版下载与打包)
 - [快速开始](#-快速开始)
 - [安全与隐私说明](#-安全与隐私说明)
 - [License](#-license)
@@ -161,11 +163,13 @@ LifeOS/
 │       │   │   ├── habit/                        # 习惯管理、防重打卡与连续天数统计
 │       │   │   ├── journal/                      # 每日富文本日记与结构化复盘
 │       │   │   ├── insight/                      # 多时间维度真实数据聚合洞察
+│       │   │   ├── desktop/                      # 桌面便携模式启动器、单实例探测与系统托盘
 │       │   │   ├── security/                     # JWT 签发校验、token_version 拦截与上下文工具
-│       │   │   ├── config/                       # Security、MyBatis-Plus、OpenAPI、静态资源配置
+│       │   │   ├── config/                       # Security、MyBatis-Plus、OpenAPI、SPA 转发与静态资源
 │       │   │   └── common/                       # 统一响应封装、分页对象、全局异常与图片校验
 │       │   └── resources/
 │       │       ├── application.yml               # 主配置（支持环境变量覆盖）
+│       │       ├── application-desktop.yml       # 桌面绿色便携版配置（内置 H2 + 同级 data/）
 │       │       ├── application-local.yml.example # 本地 MySQL 配置模板
 │       │       ├── application-local-h2.yml      # 免 MySQL 嵌入式 H2 快速体验配置
 │       │       └── db/migration/
@@ -196,6 +200,10 @@ LifeOS/
 │           ├── JournalView.vue                   # 日记复盘与 Tiptap 富文本编辑器
 │           ├── InsightsView.vue                  # 四维 ECharts 数据洞察
 │           └── ProfileView.vue                   # 个人资料、主题/专注设置与数据导出
+│
+├── scripts/                                      # 📦 桌面端一键打包脚本与图标资源
+│   ├── build-desktop.ps1                         # Windows jlink + jpackage 一键打包脚本
+│   └── assets/                                   # lifeos.ico 与便携版说明模板
 │
 ├── LICENSE                                       # MIT 开源协议
 └── README.md
@@ -349,11 +357,36 @@ LifeOS/
 
 ---
 
+## 📦 桌面版下载与打包
+
+### 直接下载使用（Windows 10/11 绿色便携版）
+
+无需安装 Java、Node.js 或 MySQL，开箱即用：
+
+1. 前往本仓库 [**Releases 页面**](https://github.com/zyy-17/LifeOS/releases/latest) 下载 `LifeOS-V1.0.0-win-x64-portable.zip`；
+2. 解压至任意非系统受保护目录（推荐放在非系统盘，例如 `D:\LifeOS\`）；
+3. 双击 `LifeOS.exe` 启动：程序自动无黑框运行并拉起 Edge 独立应用窗口，右下角系统托盘常驻图标（右键支持「打开 LifeOS」「打开数据目录」「优雅退出」）；
+4. 所有个人数据、嵌入式 H2 数据库、上传头像与运行日志均保存在同级 `data/` 目录中，备份或迁移电脑时直接复制整个文件夹即可；如需改用外接 MySQL 8，可参考 `config/application-override.yml.example`。
+
+### 从源码自行打包 `.exe`
+
+```powershell
+# 在仓库根目录执行（自动完成前端构建、后端测试、精简 JRE 裁剪、LifeOS.exe 与 .zip 生成）
+powershell -ExecutionPolicy Bypass -File .\scripts\build-desktop.ps1
+
+# 如需跳过后端测试快速重打
+powershell -ExecutionPolicy Bypass -File .\scripts\build-desktop.ps1 -SkipTests
+```
+
+构建产物输出在 `release/LifeOS/LifeOS.exe` 与 `release/LifeOS-V1.0.0-win-x64-portable.zip`。
+
+---
+
 ## 🚀 快速开始
 
 ### 环境要求
 
-- **JDK**：25
+- **JDK**：21 或 25
 - **Maven**：3.9+
 - **Node.js**：20+ 与 **pnpm**（或 npm）
 - **MySQL**：8.0（若暂不安装 MySQL，可直接使用内置 H2 文件库模式体验）

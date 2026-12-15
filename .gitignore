@@ -5,6 +5,9 @@ Thumbs.db
 .idea/
 .vscode/
 
+# Desktop portable build artifacts
+release/
+
 # Local docs (kept locally only)
 LifeOS_V1.0_软件需求与系统设计说明书.docx
 
