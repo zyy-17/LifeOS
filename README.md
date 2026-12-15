@@ -363,10 +363,10 @@ LifeOS/
 
 无需安装 Java、Node.js 或 MySQL，开箱即用：
 
-1. 前往本仓库 [**Releases 页面**](https://github.com/zyy-17/LifeOS/releases/latest) 下载 `LifeOS-V1.0.0-win-x64-portable.zip`；
+1. 前往本仓库 [**Releases 页面**](https://github.com/zyy-17/LifeOS/releases/latest) 下载最新版 `LifeOS-V1.0.1-win-x64-portable.zip`；
 2. 解压至任意非系统受保护目录（推荐放在非系统盘，例如 `D:\LifeOS\`）；
 3. 双击 `LifeOS.exe` 启动：程序自动无黑框运行并拉起 Edge 独立应用窗口，右下角系统托盘常驻图标（右键支持「打开 LifeOS」「打开数据目录」「优雅退出」）；
-4. 所有个人数据、嵌入式 H2 数据库、上传头像与运行日志均保存在同级 `data/` 目录中，备份或迁移电脑时直接复制整个文件夹即可；如需改用外接 MySQL 8，可参考 `config/application-override.yml.example`。
+4. 所有个人数据、嵌入式 H2 数据库、上传头像与运行日志均保存在同级 `data/` 目录中；老版本升级时先退出旧程序，再将旧目录的 `data/` 复制到新版解压目录即可无损保留全部数据；如需改用外接 MySQL 8，可参考 `config/application-override.yml.example`。
 
 ### 从源码自行打包 `.exe`
 

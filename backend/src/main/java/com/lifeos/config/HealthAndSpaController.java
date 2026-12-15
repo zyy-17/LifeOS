@@ -16,7 +16,7 @@ public class HealthAndSpaController {
         return ApiResponse.ok(Map.of(
                 "status", "UP",
                 "app", "LifeOS",
-                "version", "1.0.0"
+                "version", "1.0.1"
         ));
     }
 

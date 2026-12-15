@@ -9,4 +9,6 @@ LifeOS Windows 绿色便携版使用说明
    - 右键托盘图标选择「退出 LifeOS」可安全保存并退出程序。
 4. 所有个人数据、数据库文件、上传头像与运行日志均保存在同级 data/ 目录中；
    备份或迁移电脑时，直接复制整个 LifeOS 文件夹即可。
-5. 如需连接外部 MySQL 8，可参考 config/application-override.yml.example 配置。
+5. 老版本升级（保留全部历史数据）：
+   先右键托盘退出旧版 LifeOS，将新版本压缩包解压到新目录后，把旧版文件夹里的 data/ 目录（以及如有自定义的 config/application-override.yml）完整复制到新版目录即可无缝继承全部数据。
+6. 如需连接外部 MySQL 8，可参考 config/application-override.yml.example 配置。
