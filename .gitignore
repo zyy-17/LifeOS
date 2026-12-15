@@ -1,0 +1,32 @@
+# OS & IDE
+.DS_Store
+Thumbs.db
+*.iml
+.idea/
+.vscode/
+
+# Local docs (kept locally only)
+LifeOS_V1.0_软件需求与系统设计说明书.docx
+
+# Java / Maven
+backend/target/
+backend/pom.xml.tag
+backend/pom.xml.releaseBackup
+backend/pom.xml.versionsBackup
+backend/logs/
+*.log
+
+# Local secrets & runtime data (NEVER commit real passwords)
+backend/src/main/resources/application-local.yml
+backend/src/main/resources/application-local.properties
+.env
+.env.local
+.env.*.local
+uploads/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/*.local
+frontend/.vite/

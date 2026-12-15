@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --el-color-primary: #2563eb;
+  --el-color-primary-light-3: #60a5fa;
+  --el-color-primary-light-5: #93c5fd;
+  --el-color-primary-light-7: #bfdbfe;
+  --el-color-primary-light-8: #dbeafe;
+  --el-color-primary-light-9: #eff6ff;
+  --el-color-primary-dark-2: #1d4ed8;
+  --el-border-radius-base: 10px;
+  --el-border-radius-small: 8px;
+  --el-font-family: 'Inter', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+
+  --lifeos-bg: #f6f7f9;
+  --lifeos-surface: #ffffff;
+  --lifeos-surface-subtle: #f1f5f9;
+  --lifeos-border: #e5e7eb;
+  --lifeos-text: #0f172a;
+  --lifeos-text-muted: #64748b;
+  --lifeos-sidebar: #ffffff;
+}
+
+html.dark {
+  --el-color-primary: #3b82f6;
+  --el-bg-color: #111827;
+  --el-bg-color-overlay: #1e293b;
+  --el-fill-color-blank: #111827;
+  --el-border-color: #2d3748;
+  --el-border-color-light: #253041;
+  --el-text-color-primary: #f1f5f9;
+  --el-text-color-regular: #cbd5e1;
+
+  --lifeos-bg: #0b1120;
+  --lifeos-surface: #131c2e;
+  --lifeos-surface-subtle: #1e293b;
+  --lifeos-border: #243045;
+  --lifeos-text: #f1f5f9;
+  --lifeos-text-muted: #94a3b8;
+  --lifeos-sidebar: #0f172a;
+}
+
+body {
+  margin: 0;
+  background-color: var(--lifeos-bg);
+  color: var(--lifeos-text);
+  font-family: var(--el-font-family);
+}
+
+.lifeos-card {
+  background-color: var(--lifeos-surface);
+  border: 1px solid var(--lifeos-border);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lifeos-card:hover {
+  border-color: rgba(37, 99, 235, 0.28);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Element Plus modern flat refinement */
+.el-dialog,
+.el-drawer {
+  border-radius: 16px !important;
+  background-color: var(--lifeos-surface) !important;
+}
+
+.el-drawer {
+  border-radius: 16px 0 0 16px !important;
+}
+
+.el-button {
+  font-weight: 500;
+}
+
+/* Tiptap Editor Typography */
+.tiptap-content .ProseMirror {
+  min-height: 240px;
+  outline: none;
+  line-height: 1.75;
+  font-size: 15px;
+  color: var(--lifeos-text);
+}
+
+.tiptap-content .ProseMirror h1 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin: 0.75rem 0 0.4rem;
+}
+
+.tiptap-content .ProseMirror h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0.65rem 0 0.35rem;
+}
+
+.tiptap-content .ProseMirror h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0.5rem 0 0.25rem;
+}
+
+.tiptap-content .ProseMirror ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+  margin: 0.4rem 0;
+}
+
+.tiptap-content .ProseMirror ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+  margin: 0.4rem 0;
+}
+
+.tiptap-content .ProseMirror blockquote {
+  border-left: 3px solid #3b82f6;
+  padding-left: 0.9rem;
+  margin: 0.5rem 0;
+  color: var(--lifeos-text-muted);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 999px;
+}
