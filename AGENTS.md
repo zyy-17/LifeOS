@@ -2,7 +2,7 @@
 
 ## 1. Architecture Boundaries (V1.0 Baseline)
 - **Target Platform**: Windows Desktop Web (Chrome / Edge 1280px–1920px).
-- **Backend**: Modular Monolith on Java 21 bytecode (`--release 21`, runnable on JDK 21/25), Spring Boot 3.5.x, Spring Security, MyBatis-Plus 3.5.x, MySQL 8 + Flyway, zero Lombok, zero Redis.
+- **Backend**: Modular Monolith on Java 25, Spring Boot 3.5.x, Spring Security, MyBatis-Plus 3.5.x, MySQL 8 + Flyway, zero Lombok, zero Redis.
 - **Frontend**: Vue 3 + TypeScript + Vite + Element Plus (customized modern minimalist theme) + Tailwind CSS + Pinia + Axios + Tiptap + ECharts.
 - **Database**: 12 core tables managed strictly via Flyway (`backend/src/main/resources/db/migration/`). Never modify applied migration SQL; always add `V2__*.sql`, `V3__*.sql`, etc.
 
