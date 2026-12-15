@@ -39,12 +39,21 @@
           <p class="mt-1 text-sm text-[var(--lifeos-text-muted)]">登录你的 LifeOS 个人工作台，或先以游客身份体验</p>
         </div>
 
+        <el-alert
+          v-if="errorMsg"
+          :title="errorMsg"
+          type="error"
+          show-icon
+          :closable="false"
+          class="!mb-4"
+        />
+
         <el-form ref="formRef" :model="form" :rules="rules" label-position="top" @submit.prevent="handleLogin">
           <el-form-item label="邮箱" prop="email">
-            <el-input v-model="form.email" size="large" placeholder="name@example.com" />
+            <el-input v-model="form.email" size="large" placeholder="name@example.com" @input="errorMsg = ''" />
           </el-form-item>
           <el-form-item label="密码" prop="password">
-            <el-input v-model="form.password" size="large" type="password" show-password placeholder="请输入密码" />
+            <el-input v-model="form.password" size="large" type="password" show-password placeholder="请输入密码" @input="errorMsg = ''" />
           </el-form-item>
 
           <el-button type="primary" size="large" class="mt-2 w-full" :loading="loading" native-type="submit">
@@ -79,6 +88,7 @@ import type { FormInstance, FormRules } from 'element-plus'
 import { ElMessage } from 'element-plus'
 import { Compass, Sparkles } from 'lucide-vue-next'
 import { authApi } from '@/api'
+import { getErrorMessage } from '@/api/http'
 import { useAuthStore } from '@/stores/auth'
 
 const router = useRouter()
@@ -86,6 +96,7 @@ const auth = useAuthStore()
 const formRef = ref<FormInstance>()
 const loading = ref(false)
 const guestLoading = ref(false)
+const errorMsg = ref('')
 
 const form = reactive({
   email: '',
@@ -102,25 +113,35 @@ const rules: FormRules = {
 
 async function handleLogin() {
   if (!formRef.value) return
-  await formRef.value.validate()
+  errorMsg.value = ''
+  const valid = await formRef.value.validate().then(() => true).catch(() => false)
+  if (!valid) return
   loading.value = true
   try {
-    const resp = await authApi.login(form)
+    const resp = await authApi.login({
+      email: form.email.trim(),
+      password: form.password
+    })
     auth.applyAuth(resp)
     ElMessage.success('欢迎回来，' + resp.user.nickname)
     router.push('/dashboard')
+  } catch (error) {
+    errorMsg.value = getErrorMessage(error, '登录失败，请检查邮箱或密码')
   } finally {
     loading.value = false
   }
 }
 
 async function handleGuest() {
+  errorMsg.value = ''
   guestLoading.value = true
   try {
     const resp = await authApi.createGuest()
     auth.applyAuth(resp)
     ElMessage.success('已开启游客体验模式，随时可升级为正式账号')
     router.push('/dashboard')
+  } catch (error) {
+    errorMsg.value = getErrorMessage(error, '开启游客模式失败，请稍后重试')
   } finally {
     guestLoading.value = false
   }

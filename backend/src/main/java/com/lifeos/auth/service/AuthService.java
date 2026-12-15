@@ -77,8 +77,11 @@ public class AuthService {
     public AuthDtos.AuthResponse login(AuthDtos.LoginRequest req) {
         String email = req.email().trim().toLowerCase(Locale.ROOT);
         User user = userMapper.selectOne(new LambdaQueryWrapper<User>().eq(User::getEmail, email));
-        if (user == null || user.getPasswordHash() == null || !passwordEncoder.matches(req.password(), user.getPasswordHash())) {
-            throw BusinessException.unauthorized("邮箱或密码错误");
+        if (user == null) {
+            throw BusinessException.unauthorized("该邮箱尚未注册，请检查邮箱或先注册账号");
+        }
+        if (user.getPasswordHash() == null || !passwordEncoder.matches(req.password(), user.getPasswordHash())) {
+            throw BusinessException.unauthorized("密码错误，请重新输入");
         }
         String token = jwtTokenProvider.createToken(user.getId(), user.getTokenVersion(), Boolean.TRUE.equals(user.getIsGuest()));
         return new AuthDtos.AuthResponse(token, toUserInfo(user));
@@ -143,7 +146,7 @@ public class AuthService {
     private void ensureEmailAvailable(String email) {
         Long count = userMapper.selectCount(new LambdaQueryWrapper<User>().eq(User::getEmail, email));
         if (count != null && count > 0) {
-            throw BusinessException.conflict("该邮箱已被注册");
+            throw BusinessException.conflict("该邮箱已被注册，请直接登录或更换其他邮箱");
         }
     }
 

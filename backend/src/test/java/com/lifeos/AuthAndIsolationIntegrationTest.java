@@ -179,6 +179,44 @@ class AuthAndIsolationIntegrationTest {
                 .andExpect(jsonPath("$.data.totalValidTasks").value(1));
     }
 
+    @Test
+    void tc09_loginErrorMessagesAndDuplicateEmailRegistrationBlocked() throws Exception {
+        String email = "dup_" + UUID.randomUUID().toString().substring(0, 6) + "@lifeos.test";
+
+        // 1. 登录不存在的账号：返回 401 且明确提示未注册
+        mockMvc.perform(post("/api/v1/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "email", email,
+                                "password", "Pass12345"
+                        ))))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("尚未注册")));
+
+        // 2. 正常注册后，用错误密码登录：返回 401 且明确提示密码错误
+        registerAndGetToken(email, "Pass12345", "测试用户");
+
+        mockMvc.perform(post("/api/v1/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "email", email,
+                                "password", "WrongPass999"
+                        ))))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("密码错误")));
+
+        // 3. 使用已存在邮箱（含大小写差异）再次注册：返回 409 且明确提示已被注册
+        mockMvc.perform(post("/api/v1/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "email", email.toUpperCase(),
+                                "password", "AnotherPass123",
+                                "nickname", "重复注册用户"
+                        ))))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("已被注册")));
+    }
+
     private String registerAndGetToken(String email, String password, String nickname) throws Exception {
         MvcResult res = mockMvc.perform(post("/api/v1/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
